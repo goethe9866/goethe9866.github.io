@@ -462,7 +462,11 @@ a { color: inherit; }
 }
 .flag-kr { background: color-mix(in srgb, var(--sky) 15%, transparent); color: var(--sky); }
 .flag-us { background: color-mix(in srgb, var(--rose) 15%, transparent); color: var(--rose); }
+.flag-nv { background: color-mix(in srgb, var(--sage) 15%, transparent); color: var(--sage); }
+.pick-group-wide { grid-column: 1 / -1; }
 .pick-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.pick-list-2col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.pick-list-2col > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .pick-list a {
   display: flex;
   align-items: center;
@@ -525,6 +529,7 @@ a { color: inherit; }
   .feature-icons { top: 20px; right: 20px; }
   .fi { width: 40px; height: 40px; border-radius: 13px; }
   .pick-group { padding: 18px; }
+  .pick-list-2col { grid-template-columns: 1fr; }
   .pick-go { display: none; }
 }
 
