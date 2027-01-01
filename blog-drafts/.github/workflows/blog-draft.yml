@@ -1,0 +1,32 @@
+name: Blog Draft Queue
+
+on:
+  schedule:
+    # 월·수·금 09:00 KST (UTC 00:00)
+    - cron: "0 0 * * 1,3,5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Generate next draft skeleton
+        run: python3 generate_draft.py
+      - name: Commit if a new draft was created
+        run: |
+          if [ -n "$(git status --porcelain drafts/)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add drafts/
+            git commit -m "Add next blog draft skeleton"
+            git push
+          else
+            echo "No new draft; queue empty or already drafted."
+          fi
